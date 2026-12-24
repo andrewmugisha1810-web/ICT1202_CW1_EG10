@@ -1,0 +1,118 @@
+START
+	CONSTANT PROGRAM_NAME = "Boda-boda Fare Calculator"
+	CONSTANT CLIENT_NAME = "Boda-boda Stage Chairperson"
+	CONSTANT GROUP_ID = "EG10"
+	CONSTANT CASE_VERSION = "Case 5, Version E"
+	
+	CONSTANT LIGHT_MIN_KG = 1
+	CONSTANT LIGHT_MAX_KG = 5
+	CONSTANT MEDIUM_MIN_KG = 6
+	CONSTANT MEDIUM_MAX_KG = 15
+	CONSTANT HEAVY_MIN_KG = 16
+	CONSTANT MAX_WEIGHT_KG = 30
+
+	CONSTANT LIGHT_RATE = 3000
+	CONSTANT MEDIUM_RATE = 5000
+	CONSTANT HEAVY_RATE = 8000
+
+	CONSTANT ZONE1_CODE = 1
+	CONSTANT ZONE2_CODE = 2
+	CONSTANT ZONE3_CODE = 3
+	CONSTANT ZONE1_RATE = 0
+	CONSTANT ZONE2_RATE = 2000
+	CONSTANT ZONE3_RATE = 4000
+
+	CONSTANT EXPRESS_YES = 1
+	CONSTANT EXPRESS_NO = 0
+	CONSTANT EXPRESS_RATE = 2500
+
+	OUTPUT "Program:", PROGRAM_NAME
+	OUTPUT "Client:", CLIENT_NAME
+	OUTPUT "Group:", GROUP_ID, "-", CASE_VERSION
+	
+	OUTPUT "Enter parcel weight in kg (1 to 30):"
+	INPUT weight_kg
+	IF weight_kg <LIGHT_MIN_KG OR weight_kg> MAX_WEIGHT_KG THEN
+	   OUTPUT "Rejected: Parcel weight  must be a whole number from 1 to 30 kg. No slip is printed."
+	   END
+	END IF
+	
+	OUTPUT "Enter destination zone ( 1, 2 or 3):"
+	INPUT zone_code
+	IF zone_code <> ZONE1_CODE AND zone_code <> ZONE2_CODE AND zone_code <> ZONE3_CODE THEN
+	   OUTPUT "Rejected: Destination zone code must be 1, 2 or 3. No slip is printed."
+	   END
+	END IF
+
+	OUTPUT "Express delivery? (1 = yes, 0 = no):"
+	INPUT express_flag
+	IF express_flag <> EXPRESS_YES AND  express_flag <> EXPRESS_NO THEN
+	   OUTPUT "Rejected: Express delivery must be 1 (yes) or 0 (no). No slip is printed."
+	   END
+	END IF
+
+	IF weight_kg <= LIGHT_MAX_KG THEN
+		weight_charge = LIGHT_RATE
+		weight_band = "Light"
+	ELSE 
+	    IF weight_kg <= MEDIUM_MAX_KG THEN
+		weight_charge = MEDIUM_RATE
+		weight_band = "Medium"
+	    ELSE 
+		weight_charge = HEAVY_RATE
+		weight_band = "Heavy"
+	    END IF
+	END IF
+	
+	IF zone_code = ZONE1_CODE THEN
+		zone_charge = ZONE1_RATE
+	ELSE
+	    IF zone_code = ZONE2_CODE THEN
+		zone_charge = ZONE2_RATE
+	    ELSE
+		zone_charge = ZONE3_RATE
+	    END IF
+	END IF
+	
+	IF express_flag = EXPRESS_YES THEN
+		express_fee = EXPRESS_RATE
+		express_text = "Yes"
+	ELSE 
+	   	express_fee = 0
+		express_text = "No"
+	END IF
+	
+	total_charge = weight_charge + zone_charge + express_fee
+
+	// Extension 1: receipt number
+	   OUTPUT "Enter receipt number:"
+	INPUT receipt_no
+	IF receipt_no <= 0 THEN
+           OUTPUT "Rejected: Receipt number must be above 0. No slip is printed."
+           END
+	END IF
+
+ 
+	// Extension 2: cash received and change
+          OUTPUT "Total to pay:", total_charge, "UGX"
+          OUTPUT "Enter cash received in UGX:"
+	INPUT cash_received
+    IF cash_received < total_charge THEN
+        
+	   OUTPUT "Rejected: Cash received is less than the total. No slip is printed."
+           END
+	END IF
+	   change_due = cash_received - total_charge
+ 
+	   OUTPUT "Receipt number:", receipt_no
+	// Extension 3: parcel summary line
+	   OUTPUT "Summary:", weight_kg, "kg,", weight_band, "band, Zone", zone_code, ", Express:", express_text
+ 
+
+	OUTPUT "Weight charge:", weight_charge, "UGX"
+	OUTPUT "Zone charge:", zone_charge, "UGX"
+	OUTPUT "Express fee:", express_fee, "UGX"
+	OUTPUT "Total charge:", total_charge, "UGX"
+	OUTPUT "Cash received:", cash_received, "UGX"
+	OUTPUT "Change due:", change_due, "UGX"
+END
