@@ -1,0 +1,6 @@
+Name: Kisongoch Annabel
+Registration number: VU-BIT-2607-3013-EVE
+Role: Pseudocode writer
+What I produced: Pseudocode for the whole program (Analysis/pseudocode.txt),Case 5 Version E
+My main commits:
+a50b0af  Add Case 5 Version E pseudocode
