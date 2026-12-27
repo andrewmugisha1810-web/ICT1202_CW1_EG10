@@ -2,4 +2,5 @@ Name: Nalunkuuma harriet
 Reg. Number: VU-BIT-2607-2471-EVE
 Role:Flowchart designer 
 I produced a flowchart for Bodaboda fare calculator (Design folder)
-My main commits (shprt commit ID); 44ead5a Add boda-boda flowchart
+My main commits (shprt commit ID);44ead5a  Add boda-boda flowchart
+fcf970d Add flowchart.pdf
