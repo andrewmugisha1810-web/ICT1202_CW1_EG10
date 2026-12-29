@@ -1,0 +1,24 @@
+INPUT-PROCESS-OUTPUT TABLE - Boda Boda Fare Calculator (Parcel Delivery)
+
+INPUT
+  weight_kg   decimal   Parcel weight in kg (more than 0, up to 20)
+  zone        whole no. Destination zone code: 1 Town, 2 Suburbs, 3 Outskirts
+  express     character 1/y = express wanted, 0/n = normal/express not wanted
+  cash        whole number. Cash received in UGX (extension, 0 to skip)
+
+PROCESS
+  1. Check weight is a number, > 0 and <= 30.   (reject otherwise)
+  2. Check zone is a number and is 1, 2 or 3.   (reject otherwise)
+  3. Check express is 1, 0 .             (reject otherwise)
+  4. Find the weight band from weight_kg -> weight_fee.   (range rule)
+  5. Find the zone from the code -> zone_fee.             (code rule)
+  6. If express is 1 -> express_fee = 2500, else 0.
+  7. total = weight_fee + zone_fee + express_fee.
+  8. Extension: change = cash - total, or shortfall if cash < total.
+
+OUTPUT
+  Header: program name, client name, group number
+  Error message naming the wrong input , and no calculation
+  Slip: receipt no, date/time, weight, weight fee, zone fee,
+        express fee, TOTAL (UGX)
+  Cash received, change or shortfall (extension)
