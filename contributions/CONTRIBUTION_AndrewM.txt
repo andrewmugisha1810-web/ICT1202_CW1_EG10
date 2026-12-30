@@ -1,0 +1,6 @@
+Name       : Andrew Mugisha
+Reg. number: VU-BSF-2607-3469-EVE
+Role       : group leader, coder & problem analyst
+What I poduced :
+The Input-Proces-Output table (design/ipo_table.txt) listing the band and category rules for Version E. My main commit ID is ec4e66f Add IPO table.
+I modified the C++ file adding the first codes. My Main commit ID is 30284a9 (HEAD -> main, origin/main, origin/HEAD)  adding the complete C++ FILES.
