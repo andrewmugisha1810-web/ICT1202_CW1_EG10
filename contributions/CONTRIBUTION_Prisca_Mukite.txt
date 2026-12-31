@@ -1,0 +1,19 @@
+07a29d0 (HEAD -> main, origin/main, origin/HEAD) Improve project 
+overview documentation
+Name:          Mukite Prisca
+Reg. number:   VU-BIT-2507-3236-EVE
+Role:          Documentor
+
+What I produced:
+    - Prepared documentation for the Parcel Delivery Charging System, Case 5, Version E, Group EG10.
+    - Documented the program's inputs, processing, weight bands, destination zones and express delivery charges.
+    - Reviewed and tested the source code against the assigned test-data sheet.
+    - Prepared and updated the README.txt file with project information and usage instructions.
+    - Reviewed the program and test results to ensure that the documentation accurately reflects the implemented features.
+
+
+My main commits:
+   07a29d0 - Improve project 
+overview documentation (README.md)
+
+
