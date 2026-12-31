@@ -1,3 +1,5 @@
+07a29d0 (HEAD -> main, origin/main, origin/HEAD) Improve project 
+overview documentation
 Name:          Mukite Prisca
 Reg. number:   VU-BIT-2507-3236-EVE
 Role:          Documentor
@@ -11,4 +13,7 @@ What I produced:
 
 
 My main commits:
-   To be updated after completing the documentation work.
+   07a29d0 - Improve project 
+overview documentation (README.md)
+
+
