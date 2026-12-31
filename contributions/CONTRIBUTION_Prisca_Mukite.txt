@@ -13,7 +13,4 @@ What I produced:
 
 
 My main commits:
-   07a29d0 - Improve project 
-overview documentation (README.md)
-
-
+   07a29d0 - Improve project overview documentation (README.md)
