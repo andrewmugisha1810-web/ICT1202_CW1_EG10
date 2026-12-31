@@ -1,0 +1,37 @@
+DESIGN DECISIONS - Boda Boda Fare Calculator (VERSION E)
+
+Decision 1: How to store the parcel weight
+We chose:   double, in kg
+We also considered: int (whole kg)
+Why: Parcels weigh values like 2.5 kg. Whole kg would put a 2.5 kg parcel in the wrong band. The limits are whole numbers, so the boundary comparisons stay exact.
+
+Decision 2: How to choose the weight band
+We chose:   an if / else-if ladder using "<=" on each upper limit
+We also considered: switch
+Why: Weight is a range, and switch only matches fixed values. With "<=", exactly 2.0 kg falls in Band 1 and 2.01 kg in Band 2, so the boundaries are correct.
+
+Decision 3: How to choose the destination zone
+We chose:   switch on the zone code (1, 2, 3)
+We also considered: if / else-if
+Why: A zone is a fixed code, not a range. switch shows each code and its fee clearly, and the client can see the zones at a glance.
+
+Decision 4: How to charge for weight and zone
+We chose:   weight-band fee + zone fee (added)
+We also considered: a table of one price for every weight-and-zone pair
+Why: Adding keeps the rules short and lets the slip show each part of the charge on its own line. The chairperson can change one rate without rewriting a table.
+
+Decision 5: How to reject bad input
+We chose:   check scanf's return value, then check the range, and stop with a message that names the wrong input
+We also considered: only checking the range
+Why: If someone types letters, scanf fails and the variable has no valid value. Checking the return value stops a wrong or random result, and the message tells the rider what to fix.
+
+Decision 6: How to store the rates
+We chose:   #define named constants at the top of the program
+We also considered: typing the numbers inside the formulas
+Why: When the stage changes a price, only one line changes and the rest of the code stays correct.
+
+Decision 7: How to keep the window open in Dev-C++
+We chose:   system("pause") at the end
+We also considered: getchar()
+Why: Dev-C++ closes the window when the program ends. getchar() can read leftover keys after scanf and close early. system("pause") is reliable on Windows.
+\
