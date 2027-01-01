@@ -97,8 +97,8 @@ int main(void)
                     band_name  = "Band 2 (over 5 to 15 kg)";
                     weight_fee = BAND2_FEE;
                 }
-                else  (weight_kg <= BAND3_LIMIT_KG)
-                ;{
+                else  
+                {
                     band_name  = "Band 3 (over 15 to 30 kg)";
                     weight_fee = BAND3_FEE;
                 }
